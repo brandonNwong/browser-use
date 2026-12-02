@@ -1,0 +1,17 @@
+[Unit]
+Description=Browser Use hub (localhost WebSocket bridge for Gecko Orange)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+# Edit User/Group and the ExecStart path to match your install.
+User=aiharness
+Group=users
+ExecStart=/opt/browser-use/target/release/browser-use-hubd
+Restart=always
+RestartSec=3
+Environment=HOME=/home/aiharness
+
+[Install]
+WantedBy=multi-user.target

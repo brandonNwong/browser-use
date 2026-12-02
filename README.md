@@ -20,9 +20,9 @@ Browser Use.app ── in-process hub ── ws://127.0.0.1:19455 ── Firefox
 
 ## Requirements
 
-- macOS 15+, Swift 6 (Xcode 16+)
+- macOS 15+, Swift 6 (Xcode 16+), or Windows 10/11 (x64), or Linux x86_64 (see [Linux](#linux))
 - Rust 1.80+ (`cargo`)
-- [`just`](https://github.com/casey/just)
+- [`just`](https://github.com/casey/just) (macOS/Windows builds)
 - Firefox or Zen Browser (using the bundled `extension/` Gecko Orange add-on, protocol `3.0.0`)
 
 ## Build & Install
@@ -74,7 +74,22 @@ browser-use --help                      # full flags & options
 - `rust/` — Core library (`secret`, `hub`, `peer`, `format`, `tools`, `mcp`, `cli`, `ffi`) + C-ABI header (`rust/include/browser_use.h`)
 - `macos/` — SwiftPM menu bar app (`Shell/`, `Kit/`, `DevTools/`, `BrowserUse/`) linking `libbrowser_use.a`
 - `windows/` — Native .NET 8 WPF system-tray app (`BrowserUse/`) linking `browser_use.dll` via `rust/include/browser_use.h`, plus PowerShell dev/build/test scripts (`scripts/`)
+- `linux/` — Linux hub host (`browser-use-hubd`), systemd units, Zen launcher, and MCP caller
 - `extension/` — Companion **Gecko Orange** Firefox/Zen WebExtension (`manifest.json`, `background.js`, `content.js`, popup UI)
+
+## Linux
+
+Linux is supported. The Rust core is platform-independent; the only
+Linux-specific piece is the hub host, because there is no native menu-bar /
+tray app on Linux. `browser-use-hubd` (built from the same crate) owns the
+hub, and Zen Browser runs headless under Xvfb.
+
+```
+cargo build --release   # -> target/release/browser-use + target/release/browser-use-hubd
+```
+
+See [`linux/README.md`](linux/README.md) for the full install (Zen, the
+extension, systemd services, pairing, and updating).
 
 ## Windows
 

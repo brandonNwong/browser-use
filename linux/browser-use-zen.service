@@ -1,0 +1,18 @@
+[Unit]
+Description=Zen Browser for Browser Use (Gecko Orange extension, under Xvfb)
+After=network.target browser-use-hub.service
+Wants=network.target
+Requires=browser-use-hub.service
+
+[Service]
+Type=simple
+# Edit User/Group and the ExecStart path to match your install.
+User=aiharness
+Group=users
+ExecStart=/opt/browser-use/linux/run-zen.sh
+Restart=always
+RestartSec=5
+Environment=HOME=/home/aiharness
+
+[Install]
+WantedBy=multi-user.target

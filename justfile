@@ -139,6 +139,13 @@ stop:
     -osascript -e 'tell application "Browser Use" to quit'
     -pkill -x "Browser Use"
 
+# Linux: release build of the CLI/MCP server + the hub host daemon.
+# No macOS app is built. See linux/README.md for the Zen + systemd setup.
+build-linux:
+    cargo build --release
+    @echo "==> target/release/browser-use"
+    @echo "==> target/release/browser-use-hubd"
+
 # Remove build products (keeps Rust's dependency cache warm).
 clean:
     swift package --package-path macos clean

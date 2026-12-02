@@ -15,6 +15,12 @@ path = "rust/src/lib.rs"
 name = "browser-use"
 path = "rust/src/main.rs"
 
+# Linux hub host: the daemon that owns the loopback hub on Linux, where
+# there is no native menu-bar / tray app. See rust/src/hubd.rs and linux/.
+[[bin]]
+name = "browser-use-hubd"
+path = "rust/src/hubd.rs"
+
 [dependencies]
 tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "time", "sync", "fs", "signal"] }
 hyper = { version = "1.5", features = ["http1", "server"] }
